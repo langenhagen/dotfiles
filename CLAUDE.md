@@ -1,7 +1,5 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
-
 ## What This Repository Is
 
 Personal dotfiles for Linux (Ubuntu/GNOME) and macOS. There is no build, no test
@@ -21,9 +19,6 @@ behaves the same on the platform you are *not* sitting on.
 shellcheck -x --exclude SC2059 <script.sh>
 shfmt --indent 4 --write <script.sh>
 
-./assume_unchanged.sh        # tell git to ignore local changes to listed files
-./assume_unchanged.sh -no    # undo the above
-
 ./export-vscode-extensions.sh    # refresh vscode-extensions.txt
 ./install-vscode-extensions.sh
 ./export-gnome-terminal-settings.sh   # Linux only, needs dconf
@@ -35,7 +30,7 @@ shfmt --indent 4 --write <script.sh>
 ### Two Standalone Link Scripts
 
 `link-files-linux.sh` and `link-files-macos.sh` are independent by design -
-neither sources the other, and the shared links are duplicated. **A file that
+neither sources the other, the shared links are duplicated. **A file that
 applies to both platforms must be added to both scripts.** Their differences are
 not cosmetic:
 
@@ -61,9 +56,7 @@ Two link forms recur, both deliberate:
   harmless error; adding `-f` would be unrequested hardening.
 
 Keep the two scripts stylistically identical to each other.
-`link-files-linux.sh` is the older, long-proven one - prefer changing it only
-for a concrete reason (a renamed source, a removed file, a real asymmetry with
-the macOS script), and never to add speculative hardening.
+Never add speculative hardening.
 
 ### Two Dispatch Axes
 
@@ -110,8 +103,7 @@ stops being linked you get the stock theme and no error. Keep both link lines.
 
 ### lf Integration
 
-`lfrc` uses a bare `$OPENER` and nothing in this repo sets it. That is correct:
-**lf exports `$OPENER` itself** (`open` on macOS, `xdg-open` elsewhere). Do not
+`lfrc` uses a bare `$OPENER` and nothing in this repo sets it. That is correct. Do not
 "fix" it by defining `OPENER` in the fish config.
 
 `lfrc` invokes `bulkrename.sh "$fs"` with the selection **quoted**, and lf's
@@ -127,7 +119,7 @@ configuration. **Do not edit, reformat, lint or "clean up" these paths:**
 
 - `.config/sublime-text/Packages/mdpopups/`
 - `.config/sublime-text/Packages/pyyaml/`
-- `.config/sublime-text/Packages/sublime_lib/`
+- `.config/sublime-text/Packages/...`
 - `.vim/autoload/plug.vim`
 
 The user's own Sublime config is `.config/sublime-text/Packages/User/` only.

@@ -2,9 +2,8 @@
 
 ## Purpose And Scope
 
-This file is an execution playbook for coding agents. Keep changes small,
-reviewable, and aligned with repository conventions. Prefer clear behavior over
-cleverness, and optimize for maintainability and testability.
+Keep changes small, reviewable, and aligned with repository conventions.
+Prefer clear behavior over cleverness. Optimize for maintainability and testability.
 
 ## Priority And Conflict Resolution
 
@@ -12,7 +11,7 @@ When instructions conflict, use this order:
 
 1. Safety and non-destructive behavior.
 2. Direct user instructions.
-3. Repository-local `AGENTS.md` and repository conventions.
+3. Repository-local `AGENTS.md`/`CLAUDE.md` and repository conventions.
 4. Global/default agent guidance (this file).
 5. Personal or optional preferences.
 
@@ -30,8 +29,8 @@ assumption.
   `git reset --hard`, `git push --force`, `git clean -fd`.
 - Commit, fixup, amend, squash or rebase only when the current message asks
   for it (`commit`, `mc`, `fixup`, "squash"). "Do X" or "fix X" means: change
-  the files, run the checks, leave them uncommitted, and say which commit
-  they belong to. An earlier approval covers only that one batch.
+  the files, run the checks, leave them uncommitted.
+  An earlier approval covers only that one batch.
 - Never write to outward-facing places (PR bodies, PR comments, reviews,
   approvals, issues, Slack) unless the user asks for that action at that
   moment. Draft the text in the reply instead. Reading is fine.
@@ -41,11 +40,11 @@ assumption.
 - Avoid interactive commands in automation.
 - Never commit secrets (`.env*`, tokens, private keys, auth dumps).
 - Keep temporary files and render artifacts in workspace paths (for example
-  `.tmp/`) and remove them after use.
+  `.tmp/`). Remove them after use.
 - Keep Markdown headlines in Title Case.
-- Width-align Markdown tables in files: pad cells so the pipes line up.
+- Width-align Markdown tables in files: whitespace-pad cells so the pipes line up.
 - Emit plain ASCII in output/docs unless Unicode is already required by
-  context (German umlauts and the sz-ligature -- ä, ö, ü and ß -- are
+  context. German umlauts and the sz-ligature - ä, ö, ü and ß - are
   always allowed). Replace common non-ASCII: curly quotes ->
   straight, em/en dash -> hyphen, ellipsis -> three dots; strip hidden/
   spacing characters (non-breaking and zero-width spaces). Normalize pasted
@@ -54,7 +53,7 @@ assumption.
 ### SHOULD
 
 - Keep files modular rather than monolithic.
-- Add explicit names and comments where they improve inspection/debugging.
+- Add explicit names and (short) comments where they improve inspection/debugging.
 - Use reproducible, repo-local commands.
 - Install and run pre-commit hooks when present.
 - Scope tools and checks to touched files; prefer focused checks over full
@@ -62,8 +61,8 @@ assumption.
 - Prefer long-form CLI flags.
 - Avoid preemptive guards and speculative fallbacks. Add guards, `try/except`
   blocks, null checks, and default-value fallbacks only when a failure mode is
-  real, observed, or explicitly requested. Well-known canonical patterns (for
-  example wrapping a documented-raising stdlib call) are fine. Prefer loud
+  real, observed, or explicitly requested. Well-known canonical patterns (e.g.
+  wrapping a documented-raising stdlib call) are fine. Prefer loud
   failures over silent defaults; do not add fallback behavior unless asked.
 
 ### MAY
@@ -93,8 +92,7 @@ arguing. Say plainly when an earlier diagnosis was wrong.
 
 ### Code Reviews
 
-- Verify each finding against the code before raising it. Do not raise
-  wording nits.
+- Verify each finding against the code before raising it. Do not raise wording nits.
 - When the user disproves a finding, drop it in one line. Do not re-anchor
   the same claim to another quote or file.
 
@@ -147,7 +145,7 @@ Interpret these tokens as explicit workflow commands:
   files in scope.
 - `groom`: Review README/docs/docstrings/comments/symbol names, identify stale
   content, and rephrase for consistency.
-- `mc`, `cm`, or `commit`: Run the `Commit Workflow` playbook. Split into
+- `mc` or `commit`: Run the `Commit Workflow` playbook. Split into
   multiple commits when intents differ (do not bundle unrelated intents);
   typical split is feature+tests, refactor/style, docs/config. Include the
   commit message(s) and a short prose walkthrough in the response.
@@ -178,7 +176,7 @@ file path is the fastest invocation. Activate venv first:
 - Keep replies short: answer first, then stop. One short paragraph by
   default; headers, lists or tables only when needed. Ceiling ~50 lines.
 - No unrequested background, rationale or "next steps", in replies or files.
-- TL;DR only for replies over ~4 lines; put it before any questions.
+- TL;DR for replies over ~5 lines; put it before any questions.
 - Write the answer once; do not restate it after a tool call.
 
 ## Writing
@@ -187,8 +185,8 @@ Applies to all text: replies, comments, commit and PR messages, docs.
 
 - One idea per sentence, plain words. No filler metaphors ("shape",
   "load-bearing") or shorthand ("D+3").
-- Write for a reader with only that file open: name things, and define
-  every number and session-coined term ("the 8", "as discussed").
+- Write for a reader with only that file open (i.e. for a reader with narrow context)
+- the user defines session coined terms ("the 8 things"), you do not.
 - Never use shorthand that has more than one plausible referent ("the
   body", "the index", "the job"). Name it in full every time
 - PR text states what is known now; no "will update once CI reports".

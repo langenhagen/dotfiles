@@ -8,7 +8,6 @@ The project is structured as follows:
 ```
 .
 ├── README.md                           You are here now.
-├── assume_unchanged.sh                 Tell git to ignore local config changes.
 ├── export-gnome-terminal-settings.sh   Export GNOME terminal profiles to file. Linux only.
 ├── export-vscode-extensions.sh         Export installed VS Code extensions to file.
 ├── import-gnome-terminal-settings.sh   Import GNOME terminal profiles from file. Linux only.

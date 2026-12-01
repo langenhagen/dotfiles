@@ -67,14 +67,3 @@ When you do something like `git checkout mybranch`, links to the dotfiles create
 especially links created by calling a link script will follow the old file versions that were in
 place before the checkout. Call the link script again to make changes due to git checkouts take
 effect.
-
-
-## Contributing
-Work on your stuff locally, branch, commit and modify to your heart's content.
-As soon as you are ready, do:
-
-```bash
-git push origin HEAD:master
-```
-
-Happy coding!

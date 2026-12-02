@@ -186,6 +186,13 @@
                             },
                             {
                                 "from": {
+                                    "key_code": "f8"
+                                },
+                                "to": [{ "shell_command": "/usr/local/bin/qtts --stop-all-playback" }],
+                                "type": "basic"
+                            },
+                            {
+                                "from": {
                                     "key_code": "j",
                                     "modifiers": { "mandatory": ["option", "shift"] }
                                 },

@@ -146,6 +146,8 @@ abbr -a g5 'git reset --hard HEAD~5'
 abbr -a g9 'git reset --hard HEAD~9'
 abbr -a grs 'git reset --soft HEAD~1'
 
+abbr -a ds 'git diff --color | diff-so-fancy'
+
 abbr -a cm "git add -A; git commit -m (date +%T)-quicksave"
 
 # abbr -a rpa 'reposet apply'  # commented out on 2026-10-06

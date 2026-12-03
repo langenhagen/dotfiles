@@ -226,6 +226,7 @@ case "barn-ultra" "andreasl-yoga" "*KTHKH*"
         # abbr -a xh 'eval $history[1] | pbcopy > ~/.histout'  # commented out on 2026-10-06
 
         abbr -a goo "eval \$history[1] | sed 's|\(.+*\):[0-9]*:.*|\1|' | sed '/^Binary file.*matches\$/d' | sort -u | tee ~/.histout; pbcopy < ~/.histout"
+        abbr -a xh "eval \$history[1] | sed 's|\(.+*\):[0-9]*:.*|\1|' | sed '/^Binary file.*matches\$/d' | sort -u | tee ~/.histout; pbcopy < ~/.histout"
 
         abbr -a pi 'pngpaste "$HOME/Desktop/"(date +%Y-%m-%d-%H-%M-%S)"-clipboard.png"'  # paste an image from clipboard to file
 
@@ -241,6 +242,7 @@ case "barn-ultra" "andreasl-yoga" "*KTHKH*"
         # abbr -a xh 'eval $history[1] | xclip -fi -selection clipboard > ~/.histout'  # commented out on 2026-10-06
 
         abbr -a goo "eval \$history[1] | sed 's|\(.+*\):[0-9]*:.*|\1|' | sed '/^Binary file.*matches\$/d' | sort -u | xclip -fi -selection clipboard | tee ~/.histout"
+        abbr -a xh "eval \$history[1] | sed 's|\(.+*\):[0-9]*:.*|\1|' | sed '/^Binary file.*matches\$/d' | sort -u | xclip -fi -selection clipboard | tee ~/.histout"
 
         abbr -a pi 'xclip -selection clipboard -t image/png -o > "$HOME/Desktop/"(date +%Y-%m-%d-%H-%M-%S)"-clipboard.png"'  # paste an image from clipboard to file
 

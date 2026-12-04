@@ -66,6 +66,8 @@ mkdir -p "$HOME/.config/opencode"
 ln -sf "$dotfiles_dir/.config/opencode/AGENTS.md" "$HOME/.config/opencode/AGENTS.md"
 ln -sf "$dotfiles_dir/.config/opencode/opencode.json" "$HOME/.config/opencode/opencode.json"
 ln -sf "$dotfiles_dir/.config/opencode/tui.json" "$HOME/.config/opencode/tui.json"
+mkdir -p "$HOME/.config/opencode/themes"
+ln -sf "$dotfiles_dir/.config/opencode/themes/vercel.json" "$HOME/.config/opencode/themes/vercel.json"
 
 mkdir -p "$HOME/.claude"
 ln -sf "$dotfiles_dir/.config/opencode/AGENTS.md" "$HOME/.claude/CLAUDE.md"

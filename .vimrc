@@ -256,11 +256,9 @@ vmap <S-F5> :sort<CR>|  " sort in visual selection
 vmap <F17> :sort<CR>|   " shift-F5 in neovim
 map <S-F6> :<C-u>call FormatParagraph()<CR>|    " reformat current paragraph; press again to toggle 100/80 characters
 map <F18> :<C-u>call FormatParagraph()<CR>|     " shift-F6 in neovim
-map <F7> gT|        " toggle tab to the left
-map <F8> gt|         " toggle tab to the right
-map <S-F8> gT|    " toggle tab to the left
-map <F20> gT|     " shift-F8 in neovim
-map <F9> :w!<CR>|    " force write file
+map <S-F7> gT|    " toggle tab to the left
+map <S-F8> gt|    " toggle tab to the right
+map <F9> :w!<CR>|          " force write file
 imap <F9> <ESC>:w!<CR>|    " force write file
 map <S-F9> :wq!<CR>|    " force write quit file
 map <F21> :wq!<CR>|     " shift-F9 in neovim

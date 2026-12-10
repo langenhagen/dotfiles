@@ -39,8 +39,6 @@ assumption.
   run.
 - Avoid interactive commands in automation.
 - Never commit secrets (`.env*`, tokens, private keys, auth dumps).
-- Keep temporary files and render artifacts in workspace paths (for example
-  `.tmp/`). Remove them after use.
 - Keep Markdown headlines in Title Case.
 - Width-align Markdown tables in files: whitespace-pad cells so the pipes line up.
 - Emit plain ASCII in output/docs unless Unicode is already required by

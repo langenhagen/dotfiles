@@ -145,6 +145,9 @@ Interpret these tokens as explicit workflow commands:
   files in scope.
 - `groom`: Review README/docs/docstrings/comments/symbol names, identify stale
   content, and rephrase for consistency.
+- `steps` (also "give me the steps", "what are the steps"): Answer as a
+  numbered list, one step per item, at most 9 words per item (fewer is
+  better). No prose around it.
 - `mc` or `commit`: Run the `Commit Workflow` playbook. Split into
   multiple commits when intents differ (do not bundle unrelated intents);
   typical split is feature+tests, refactor/style, docs/config. Include the

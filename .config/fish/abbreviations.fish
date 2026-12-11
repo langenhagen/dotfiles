@@ -31,7 +31,7 @@ abbr -a cr  'cd (git rev-parse --show-toplevel)'  # cd to git project root
 abbr -a !! 'eval \$history[1]'
 abbr -a hi 'cat ~/.histout'
 
-abbr -a cls 'clear'
+abbr -a cls 'clear; clear;'
 abbr -a ht 'hashtag'
 # abbr -a pc 'playground-cpp-compile.sh'  # commented out on 2026-10-06
 abbr -a sn 'sanchar'
@@ -53,6 +53,7 @@ abbr -a shch 'shellcheck -x --exclude SC2059'
 abbr -a th 'touch'
 abbr -a vd 'vimdiff'
 abbr -a wl 'wc -l'
+abbr -a rp 'realpath'
 # abbr -a psh 'poetry shell'  # deactivated 2025-11-05
 abbr -a stop 'kill -STOP'
 abbr -a cont 'kill -CONT'

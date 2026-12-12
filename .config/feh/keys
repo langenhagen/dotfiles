@@ -53,7 +53,7 @@ zoom_out
 
 # redefine nice actions
 action_0 0
-close x m
+close x
 jump_back apostrophe
 jump_fwd backslash
 jump_random p semicolon

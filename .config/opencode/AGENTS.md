@@ -29,8 +29,8 @@ assumption.
   `git reset --hard`, `git push --force`, `git clean -fd`.
 - Commit, fixup, amend, squash or rebase only when the current message asks
   for it (`commit`, `mc`, `fixup`, "squash"). "Do X" or "fix X" means: change
-  the files, run the checks, leave them uncommitted.
-  An earlier approval covers only that one batch.
+  the files, run the checks, leave them uncommitted. `fixup` includes the
+  autosquash rebase, unless the target is pushed. One batch per approval.
 - Never write to outward-facing places (PR bodies, PR comments, reviews,
   approvals, issues, Slack) unless the user asks for that action at that
   moment. Draft the text in the reply instead. Reading is fine.

@@ -82,6 +82,8 @@ rm "$HOME/.claude/skills/todo"
 ln -sf "$dotfiles_dir/.claude/skills/todo" "$HOME/.claude/skills/todo"
 rm "$HOME/.claude/skills/plannit"
 ln -sf "$dotfiles_dir/.claude/skills/plannit" "$HOME/.claude/skills/plannit"
+rm "$HOME/.claude/skills/pr-review"
+ln -sf "$dotfiles_dir/.claude/skills/pr-review" "$HOME/.claude/skills/pr-review"
 
 mkdir -p "$HOME/.config/run-or-raise"
 ln -sf "$dotfiles_dir/.config/run-or-raise/shortcuts.conf" "$HOME/.config/run-or-raise/shortcuts.conf"

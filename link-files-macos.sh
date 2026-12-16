@@ -103,6 +103,8 @@ rm "$HOME/.claude/skills/todo"
 ln -sf "$dotfiles_dir/.claude/skills/todo" "$HOME/.claude/skills/todo"
 rm "$HOME/.claude/skills/plannit"
 ln -sf "$dotfiles_dir/.claude/skills/plannit" "$HOME/.claude/skills/plannit"
+rm "$HOME/.claude/skills/pr-review"
+ln -sf "$dotfiles_dir/.claude/skills/pr-review" "$HOME/.claude/skills/pr-review"
 
 mkdir -p "$app_support_dir/Sublime Text"
 ln -sf "$dotfiles_dir/.config/sublime-text/Packages" "$app_support_dir/Sublime Text/"

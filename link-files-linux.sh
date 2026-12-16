@@ -80,6 +80,8 @@ rm "$HOME/.claude/skills/email-inbox"
 ln -sf "$dotfiles_dir/.claude/skills/email-inbox" "$HOME/.claude/skills/email-inbox"
 rm "$HOME/.claude/skills/todo"
 ln -sf "$dotfiles_dir/.claude/skills/todo" "$HOME/.claude/skills/todo"
+rm "$HOME/.claude/skills/plannit"
+ln -sf "$dotfiles_dir/.claude/skills/plannit" "$HOME/.claude/skills/plannit"
 
 mkdir -p "$HOME/.config/run-or-raise"
 ln -sf "$dotfiles_dir/.config/run-or-raise/shortcuts.conf" "$HOME/.config/run-or-raise/shortcuts.conf"

@@ -41,6 +41,20 @@ step with the next thing for the user to look at, then a TL;DR.
 - Read the live PR via `gh pr diff` / `gh api`; local `origin/...` refs go
   stale and have produced false findings.
 - Note if a dependency the PR needs has not yet landed.
+- When the PR adds or changes an Athena query (SQL files, Liquid templates, or
+  Python that builds a query), use the `athena-query-profile` skill if the
+  repo has it (`route-quality-jobs` does), and only its free part: run
+  `tools/athena_profile.py` WITHOUT `--analyze`, on one day of data. That is
+  the first command under step 2 ("Run it, free first") of the
+  `athena-query-profile` skill: reads and plan, no data scanned, no cost.
+  Never pass `--analyze`, and never run step 4 of the `athena-query-profile`
+  skill ("Propose a rewrite, then prove it": old versus new query runs), which
+  executes queries and costs money, unless the user in the current message
+  says unmistakably and explicitly to run it. Approval for an earlier step, a
+  general "go ahead" or "profile it" is not enough. The steps named here are
+  the `athena-query-profile` skill's, not this skill's own numbered list. The
+  same rule binds any agent you delegate to: put it in their prompt. Show the
+  command on screen before running it.
 - Cite `file:line` for every finding.
 - Draft PR comments for the user to copy and paste, never hard-wrapped. Start
   a new line only where a sentence or a paragraph ends, never inside a

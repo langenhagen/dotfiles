@@ -38,21 +38,72 @@ once.
 
 1. Restate the problem and its constraints in your own words. Ask only
    if the answer would change which options exist.
+   Mark any criterion you add yourself as your
+   assumption, never as the user's goal.
 2. Read the affected code and docs. For wide searches (many files,
    several repos), delegate to a subagent with enough context and ask
    for its findings with `file:line`, not only a summary.
+   Be complete: before claiming something about "all", "every" or "only
+   one", read every hit of the search. If you cannot, say "at least N,
+   M unread". Never state a count from a sample.
 3. Search the web for how others solved the same or related problems,
    including in adjacent fields (architectures, libraries, known
    pitfalls). Keep internal names and project details out of search
    queries. If you delegate the search, ask for source URLs.
-4. List 2-4 materially different approaches, including "do nothing"
-   when it is viable. Do not list variants of the same idea, and do not
-   let the user's stated leaning pre-select the list. If only one
+4. Propose 2-4 materially different approaches, including "do nothing"
+   when it is viable. Do not propose variants of the same idea, and do
+   not let the user's stated leaning pre-select the options. If only one
    approach is viable, say so and skip to step 6.
-5. Weigh each approach against the criteria below. Show a table with
-   approaches as rows and criteria as columns. Base each cell on what
-   the research found, citing `file:line` or a URL where possible.
-   Drop criteria that do not apply; do not pad.
+
+   Show these proposals to the user before any table, so a reader who
+   has not studied the details sees every option at a glance. One entry per
+   approach: its letter and a short name, then a one-to-three-line explainer in
+   plain words (what it is and how it works, no jargon a newcomer would
+   not know). Under the explainer, one line per point, 1-4 words, each
+   starting with a colored circle:
+   - 🟢 good
+   - 🔵 neutral, a plain fact
+   - 🟡 caveat, manageable
+   - 🔴 bad, could sink the approach
+
+   Example:
+
+       A: cache results in S3 by commit
+         Store each commit's results under its SHA in a bucket.
+         A later run reads them instead of recomputing.
+         🟢 cheap
+         🔵 new bucket prefix
+         🟡 needs lifecycle rule
+       B: recompute on every run
+         Run the full computation again on every CI run.
+         Nothing is stored between runs.
+         🟢 simple
+         🔴 slow
+5. Weigh each approach against the criteria below. Drop criteria that
+   do not apply; do not pad. Give the result twice. In both, each
+   approach starts with a colored square that ranks it on that
+   criterion, best to worst: 🟩, 🟨, 🟧, 🟥. With 2 approaches use 🟩 and
+   🟥; with 3 use 🟩, 🟨 and 🟥; with 4 use all. Approaches that tie
+   share a color.
+   - Table: a Markdown table with approaches as rows and every
+     criterion you weigh as a column. To keep it narrow enough
+     for a terminal, name each column with one simple word (for
+     example "speed", "risk", "effort") and shorten each cell to one to
+     three words.
+   - Evidence: under each criterion, one sentence per approach, based
+     on what the research found, citing `file:line` or a URL where
+     possible. Head each criterion with the same one-word name as its
+     table column. Each table cell is the shortened form of its
+     sentence and must not say anything the sentence does not.
+   - Make each sentence precise and checkable. Say why a fact matters
+     (its consequence), not only the fact. Cost each approach on the
+     same basis, including the shared parts. Verify each claim before
+     ranking on it: read the code, config, logs or CI history, or count
+     matches. If verifying is slow, costly or heavy (for example an
+     Athena query), only propose running the command instead of running
+     it, and label the claim an estimate until then. Do not write
+     "can't", "always" or "cheap" for anything you did not verify; say
+     "unverified".
 6. Rank all approaches from best to worst with a one-line reason each,
    and say so if the top two are close. Recommend the top one in a
    short paragraph: its main risk and what would change the ranking.

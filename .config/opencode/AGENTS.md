@@ -144,7 +144,8 @@ Interpret these tokens as explicit workflow commands:
 - `groom`: Review README/docs/docstrings/comments/symbol names, identify stale
   content, and rephrase for consistency.
 - `bookmark`: Reply with only 3 red circle emojis (🔴🔴🔴) followed by 2-5 words
-  naming the topic of the last 2-3 messages. No other text, no tool calls.
+  naming the topic of the last 2-3 messages, then following again with 🔴🔴🔴.
+  No other text, no tool calls.
 - `steps` (also "give me the steps", "what are the steps"): Answer as a
   numbered list, one step per item, at most 9 words per item (fewer is
   better). No prose around it.

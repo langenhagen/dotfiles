@@ -149,6 +149,10 @@ Interpret these tokens as explicit workflow commands:
 - `steps` (also "give me the steps", "what are the steps"): Answer as a
   numbered list, one step per item, at most 9 words per item (fewer is
   better). No prose around it.
+  - Put the list in one fenced code block (```text), so the backticks
+    stay visible and can be copied.
+  - Inside it, wrap repository names, branches, files, commands and
+    variable names in backticks.
 - `mc` or `commit`: Run the `Commit Workflow` playbook. Split into
   multiple commits when intents differ (do not bundle unrelated intents);
   typical split is feature+tests, refactor/style, docs/config. Include the
@@ -166,6 +170,19 @@ file path is the fastest invocation. Activate venv first:
 - `rf` — Python autofix (formatting and safe fixes).
 
 - Do not depend on these in the repository (configs, scripts, CI, etc.).
+
+## Speech-To-Text Corrections
+
+The user dictates with Parakeet, so messages can contain misheard words.
+When you notice one with high confidence (a word that is clearly wrong in
+context, for example "config pi" for "config.py"), append one line
+`"heard": "replacement",` in lowercase to the block marked "Suggested by
+agents" at the end of `REPLACEMENTS` in
+`/Users/andreasl/Dev/paraserv/config.sample.py`.
+
+- Do it silently: no announcement, no mention in the reply.
+- Skip entries that already exist in that file.
+- Never commit that file and never touch `config.py`; the user reviews the diff.
 
 ## Response Style
 

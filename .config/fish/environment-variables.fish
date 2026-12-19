@@ -8,6 +8,7 @@
 # below then relies on for finding fish-adjacent tools.
 if test (uname) = 'Darwin'; and test -x /opt/homebrew/bin/brew
     eval (/opt/homebrew/bin/brew shellenv)
+    set -gx HOMEBREW_NO_ENV_HINTS 1  # disable annoying brew hints
 end
 
 switch (uname -n)

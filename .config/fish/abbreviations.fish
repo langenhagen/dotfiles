@@ -17,6 +17,7 @@ abbr -a history 'history --show-time=\'%h-%d - %H:%M:%S \' | less'
 abbr -a le 'less'
 
 abbr -a tls 'tmux ls'
+abbr -a tn 'tmux new-session -s'
 abbr -a tk 'tmux kill-session -t'
 abbr -a t1 'tmux kill-session -t 1'
 abbr -a t2 'tmux kill-session -t 2'
@@ -169,7 +170,7 @@ abbr -a clr 'claude --resume'
 abbr -a pc 'pclaude --permission-mode auto'
 abbr -a pcr 'pclaude --permission-mode auto --resume'
 
-abbr -a k 'kokoro'
+# abbr -a k 'kokoro' # commented out on 2026-12-19
 
 # abbr -a tl 'telepresence'  # commented out on 2026-10-06
 # abbr -a tq 'telepresence quit'  # commented out on 2026-10-06

@@ -84,7 +84,7 @@ Step 3: missing-seed check in `rows`, `match_rates.py`
 
 `rows` drops seeds that failed to replay and spreads their weight over the rest.
 
-3.1 Finding `match_rates.py:300`: The 10% check counts seeds, but the weight at `:313` counts requests.
+🟠 3.1 Finding `match_rates.py:300`: The 10% check counts seeds, but the weight at `:313` counts requests.
 Severity: CONCERN (S: NIT / O: CONCERN)
 Reviewer consensus: S+O, confidence medium
 
@@ -100,7 +100,7 @@ A seed standing for 50 requests that fails to replay therefore moves 50 requests
 Should that check use `sampled` (:288) and the missing requests' `copies` instead?
 ```
 
-3.2 Finding `triage-image.yml:48`: The image build is never tried before the merge.
+🟠 3.2 Finding `triage-image.yml:48`: The image build is never tried before the merge.
 Severity: CONCERN
 Reviewer consensus: O, confidence medium
 

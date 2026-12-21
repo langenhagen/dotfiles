@@ -88,6 +88,9 @@ ln -sf "$dotfiles_dir/.claude/skills/pr-review" "$HOME/.claude/skills/pr-review"
 mkdir -p "$HOME/.config/run-or-raise"
 ln -sf "$dotfiles_dir/.config/run-or-raise/shortcuts.conf" "$HOME/.config/run-or-raise/shortcuts.conf"
 
+mkdir -p "$HOME/.config/qttsserv"
+ln -sf "$dotfiles_dir/.config/qttsserv/config.toml" "$HOME/.config/qttsserv/config.toml"
+
 mkdir -p "$HOME/.config/sccache"
 ln -sf "$dotfiles_dir/.config/sccache/config" "$HOME/.config/sccache/config"
 

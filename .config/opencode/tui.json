@@ -1,10 +1,4 @@
 {
   "$schema": "https://opencode.ai/tui.json",
-  "theme": "vercel",
-  "plugin": [
-    [
-      "{env:HOME}/Dev/opencode-kokotolk/plugins/talk.ts",
-      { "hotkey": "f8" }
-    ]
-  ]
+  "theme": "vercel"
 }

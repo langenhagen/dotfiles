@@ -32,10 +32,11 @@ set linebreak " avoid wrapping a line in the middle of a word
 " set list    " shows tabs and newline characters
 set mouse=a             " enable mouse support
 set nocursorline  " underline current line, slows vim down, use `set nocursorline` then
-set noerrorbells         " Disable beep on errors
-set number               " show line numbers
-set ruler                " shows line and column numbers in the status bar
-set shiftwidth=4         " when indenting with '>', use 4 spaces width
+set noerrorbells  " Disable beep on errors
+set number        " show line numbers
+set ruler         " shows line and column numbers in the status bar
+set shiftwidth=4  " when indenting with '>', use 4 spaces width
+set shortmess-=S  " show the number of find matches
 set smartcase            " sutomatically switch search to case-sensitive when search query contains an uppercase letter; needs also ignorecase
 set tabpagemax=99     " maximum number of tabs that can be opened from the command line
 set tabstop=4            " show existing tab with 4 spaces width

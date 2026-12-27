@@ -1,0 +1,40 @@
+{
+  "cacheWarming": "streaming",
+  "defaultModel": "gpt-6-luna",
+  "defaultProjectTrust": "always",
+  "defaultProvider": "openai-codex",
+  "defaultTools": [
+    "+codemode"
+  ],
+  "enabledModels": [
+    "ollama/**",
+    "openai-codex/*luna*"
+  ],
+  "doubleEscapeAction": "tree",
+  "editorPaddingX": 0,
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:@jamesjfoong/pi-ollama\",\"scope\":\"user\"}": "1.0.3",
+    "{\"source\":\"npm:pi-agent-modes\",\"scope\":\"user\"}": "0.3.0"
+  },
+  "fullscreenScrollbar": "auto",
+  "hideThinkingBlock": false,
+  "lastChangelogVersion": "1.10.0",
+  "modelThinkingLevels": {
+    "ollama/qwen4:35b-a3b-nvfp4": "off"
+  },
+  "outputPad": 0,
+  "packages": [
+    "npm:pi-agent-modes",
+    "npm:pi-ollama"
+  ],
+  "quietStartup": false,
+  "steeringMode": "one-at-a-time",
+  "terminal": {
+    "showTerminalProgress": false
+  },
+  "theme": "system",
+  "transport": "auto",
+  "treeFilterMode": "default",
+  "tuiMode": "fullscreen",
+  "showHardwareCursor": true
+}

@@ -115,6 +115,12 @@ mkdir -p "$app_support_dir/Sublime Text/Installed Packages"
 ln -sf "$dotfiles_dir/.config/sublime-text/Installed Packages/Theme - Asphalt.sublime-package" \
     "$app_support_dir/Sublime Text/Installed Packages/Theme - Asphalt.sublime-package"
 
+mkdir -p "$HOME/.pi/agent"
+ln -sf "$dotfiles_dir/.pi/agent/modes.config.json" "$HOME/.pi/agent/modes.config.json"
+ln -sf "$dotfiles_dir/.pi/agent/models.json" "$HOME/.pi/agent/models.json"
+ln -sf "$dotfiles_dir/.pi/agent/pi-ollama.json" "$HOME/.pi/agent/pi-ollama.json"
+ln -sf "$dotfiles_dir/.pi/agent/settings.json" "$HOME/.pi/agent/settings.json"
+
 case "$(uname -n)" in
 *work*)
 

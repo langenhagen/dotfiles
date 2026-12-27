@@ -105,6 +105,12 @@ ln -sf "$dotfiles_dir/.config/xpad/default-style" "$HOME/.config/xpad/default-st
 mkdir -p "$HOME/.config/xpad/trigger"
 ln -sf "$dotfiles_dir/.config/xpad/trigger/GEORGIAN-trigger.sh" "$HOME/.config/xpad/trigger/GEORGIAN-trigger.sh"
 
+mkdir -p "$HOME/.pi/agent"
+ln -sf "$dotfiles_dir/.pi/agent/modes.config.json" "$HOME/.pi/agent/modes.config.json"
+ln -sf "$dotfiles_dir/.pi/agent/models.json" "$HOME/.pi/agent/models.json"
+ln -sf "$dotfiles_dir/.pi/agent/pi-ollama.json" "$HOME/.pi/agent/pi-ollama.json"
+ln -sf "$dotfiles_dir/.pi/agent/settings.json" "$HOME/.pi/agent/settings.json"
+
 mkdir -p "$HOME/.urserver/remotes"
 ln -sf "$dotfiles_dir/.urserver/remotes/custom" "$HOME/.urserver/remotes/"
 
